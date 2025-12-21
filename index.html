@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>In nhãn sản phẩm</title>
+
+<style>
+@page {
+  size: 50mm 50mm;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+.form {
+  padding: 10px;
+}
+
+input, textarea {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 4px;
+}
+
+button {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.label {
+  width: 50mm;
+  height: 50mm;
+  padding: 5px;
+  font-size: 10px;
+}
+
+.line {
+  border-bottom: 1px solid black;
+  margin: 2px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form">
+  Mã SP <input id="ma">
+  Tên SP <input id="ten">
+  Giá <input id="gia">
+  Mô tả <input id="mota">
+  S/N <input id="sn">
+  Phụ kiện <input id="pk">
+
+  <button onclick="inNhan()">IN</button>
+</div>
+
+<div id="print" style="display:none">
+  <div class="label">
+    Mã: <span id="p_ma"></span><div class="line"></div>
+    Tên: <span id="p_ten"></span><div class="line"></div>
+    Giá: <span id="p_gia"></span><div class="line"></div>
+    Mô tả: <span id="p_mota"></span><div class="line"></div>
+    S/N: <span id="p_sn"></span><div class="line"></div>
+    PK: <span id="p_pk"></span>
+  </div>
+</div>
+
+<script>
+function inNhan() {
+  document.getElementById("p_ma").innerText = ma.value;
+  document.getElementById("p_ten").innerText = ten.value;
+  document.getElementById("p_gia").innerText = gia.value;
+  document.getElementById("p_mota").innerText = mota.value;
+  document.getElementById("p_sn").innerText = sn.value;
+  document.getElementById("p_pk").innerText = pk.value;
+
+  document.body.innerHTML = document.getElementById("print").innerHTML;
+  window.print();
+  location.reload();
+}
+</script>
+
+</body>
+</html>
